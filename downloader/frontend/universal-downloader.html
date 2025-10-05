@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal Media Downloader — MediDown.com</title>
+  <meta id="meta-description" name="description" content="MediDown.com — Download videos and media from YouTube, Instagram, Facebook, TikTok, Twitter and more. Fast, free, and works on all devices.">
+  <link id="canonical-link" rel="canonical" href="https://medidown.com/universal-downloader">
+  <meta property="og:site_name" content="MediDown.com">
+  <meta id="og-title" property="og:title" content="Universal Media Downloader — MediDown.com">
+  <meta id="og-description" property="og:description" content="Download videos and media from YouTube, Instagram, Facebook, TikTok, Twitter and more. Fast, free, and works on all devices.">
+  <meta property="og:type" content="website">
+  <meta id="og-url" property="og:url" content="https://medidown.com/universal-downloader">
+  <meta id="og-image" property="og:image" content="https://medidown.com/static/og-default.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta id="twitter-title" name="twitter:title" content="Universal Media Downloader — MediDown.com">
+  <meta id="twitter-description" name="twitter:description" content="Download videos and media from YouTube, Instagram, Facebook, TikTok, Twitter and more. Fast, free, and works on all devices.">
+  <meta id="twitter-image" name="twitter:image" content="https://medidown.com/static/og-default.svg">
+  <link rel="icon" href="Medidown.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="android-chrome-192x192.png" sizes="192x192" type="image/png">
+  <link rel="icon" href="android-chrome-512x512.png" sizes="512x192" type="image/png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/config.js?v=3"></script>
+  <script src="static/app-universal.js?v=1"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-youtube: #FF0000;
+      --color-tiktok: #00f2ea;
+      --color-instagram: #C13584;
+      --color-twitter: #1DA1F2;
+      --color-facebook: #1877F2;
+      --color-snapchat: #FFFC00;
+      --color-pinterest: #E60023;
+      --color-linkedin: #0A66C2;
+      --color-reddit: #FF4500;
+      --platform-color: var(--color-youtube);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+    .enter-fade-up { opacity: 0; transform: translateY(12px); }
+    .enter-fade-up.in { opacity: 1; transform: translateY(0); transition: opacity .6s ease, transform .6s ease; }
+    .toast { transform: translateY(-8px); opacity: 0; transition: transform .3s ease, opacity .3s ease; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.hide { transform: translateY(-8px); opacity: 0; }
+    .platform-button img, #input-icon-container img { width: 24px; height: 24px; object-fit: contain; }
+    .platform-button.active { background-color: var(--platform-color); border-color: var(--platform-color); color: white; box-shadow: 0 4px 14px 0 rgba(0,0,0,0.2); }
+    .platform-button.active:hover { filter: brightness(1.1); }
+    .platform-button.active[data-key="snapchat"],
+    .platform-button.active[data-key="tiktok"] { color: black; }
+    .submit-button { background-color: var(--platform-color); }
+    .focus-ring:focus { --tw-ring-color: var(--platform-color); box-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); }
+    .download-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--platform-color);
+      color: #fff;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .download-button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    .download-button[data-platform="snapchat"],
+    .download-button[data-platform="tiktok"] {
+      color: black;
+    }
+    .legacy-download {
+      min-width: 150px;
+    }
+    .legacy-preview {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));
+      color: var(--platform-color);
+      padding: 0.65rem 1.4rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.9);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .legacy-preview::before {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0));
+    }
+    .legacy-preview span,
+    .legacy-preview svg {
+      position: relative;
+      z-index: 1;
+    }
+    .legacy-preview:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.02);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 8px 20px -10px rgba(59,130,246,0.4);
+    }
+    .legacy-preview:active {
+      transform: translateY(0);
+    }
+    .animate-fade-in { animation: fadeIn 0.5s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+    @keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 40%, 60% { transform: translate3d(4px, 0, 0); } }
+    #processing-modal { transition: opacity 0.3s ease-in-out; }
+    .history-item { transition: all 0.2s ease; }
+    .history-item:hover { transform: translateX(5px); }
+    .tab-button.active { background-color: var(--platform-color); color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .dark .tab-button.active[data-platform="snapchat"],
+    .dark .tab-button.active[data-platform="tiktok"] { color: black; }
+    .quality-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .quality-card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); }
+  </style>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 min-h-screen font-sans flex flex-col items-center justify-start p-4 transition-colors duration-500">
+  <div id="theme-container" class="absolute top-4 right-4 flex gap-2 z-10">
+    <button id="theme-toggle-btn" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 dark:focus:ring-offset-gray-900 focus:ring-indigo-500">
+      <span id="theme-icon">🌙</span>
+    </button>
+  </div>
+
+  <div class="w-full max-w-5xl mx-auto">
+    <header class="text-center my-8 parallax-hero">
+      <h1 id="main-heading" class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-pink-500 enter-fade-up">
+          Universal Media Downloader
+      </h1>
+      <p id="main-subheading" class="text-gray-500 dark:text-gray-400 mt-2 enter-fade-up">
+          Paste any URL and download instantly — auto-detects platform
+          <br><a href="index.html" class="text-purple-500 hover:text-purple-600 underline text-sm">← Back to platform selector</a>
+      </p>
+    </header>
+
+    <main class="bg-white dark:bg-gray-800 p-6 md:p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700">
+      <div id="platform-detector" class="mb-6 text-center">
+        <div id="detected-platform" class="text-sm text-gray-500 dark:text-gray-400 hidden">
+          <span id="platform-icon"></span>
+          <span id="platform-name"></span> detected
+        </div>
+      </div>
+
+      <form id="download-form">
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="relative w-full group">
+            <div id="input-icon-container" class="absolute left-3 top-1/2 -translate-y-1/2 transform transition-transform duration-300 group-focus-within:scale-110"></div>
+            <input type="text" id="url-input" placeholder="Paste any YouTube, Instagram, TikTok, etc. URL..." class="w-full bg-gray-100 dark:bg-gray-900/50 border-2 border-gray-300 dark:border-gray-600 rounded-lg pl-12 pr-10 py-3 focus:outline-none transition-all focus-ring" />
+            <button type="button" id="clear-url-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+              <span class="text-xl">❌</span>
+            </button>
+          </div>
+          <button type="button" id="paste-btn" class="w-full sm:w-auto flex items-center justify-center px-4 py-3 rounded-lg font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-all duration-300" title="Paste from clipboard">
+            <span class="text-xl">📋</span>
+          </button>
+          <button type="submit" id="submit-btn" class="w-full sm:w-auto flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-white transition-all duration-300 ease-in-out transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 submit-button min-w-[150px]">
+            <span class="text-xl mr-2">⬇️</span>
+            <span>Get Media</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="progress-container" class="mt-3"></div>
+      <div id="status-container" class="mt-2 min-h-[24px] relative"></div>
+      <div id="result-container" class="mt-3"></div>
+
+      <div id="log-panel" class="mt-4 hidden">
+        <button id="toggle-log-btn" class="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 mb-2">Show Logs ▼</button>
+        <div id="log-container" class="hidden bg-gray-100 dark:bg-gray-900 p-3 rounded-lg text-xs font-mono max-h-40 overflow-y-auto"></div>
+      </div>
+
+      <div id="history-panel" class="mt-8 hidden">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-semibold">Recent Downloads</h3>
+          <button id="clear-history-btn" class="text-sm px-3 py-1 bg-red-500 hover:bg-red-600 text-white rounded-md transition-colors">Clear All</button>
+        </div>
+        <div id="history-container" class="space-y-2 max-h-60 overflow-y-auto pr-2"></div>
+      </div>
+
+
+    </main>
+
+    <section id="features" class="my-12">
+        <h2 class="text-3xl font-bold text-center mb-8">Why Universal?</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-2">Auto-Detection</h3>
+                <p class="text-gray-600 dark:text-gray-400">Paste any URL from any platform — we detect it automatically.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-2">Smart Cookies</h3>
+                <p class="text-gray-600 dark:text-gray-400">Cookie upload panel appears only when authentication is needed.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-2">High Quality</h3>
+                <p class="text-gray-600 dark:text-gray-400">Download media in its original resolution, up to 4K.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-2">Completely Free</h3>
+                <p class="text-gray-600 dark:text-gray-400">Our service is 100% free to use with no hidden costs.</p>
+            </div>
+        </div>
+    </section>
+  </div>
+</body>
+</html>

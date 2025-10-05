@@ -1,0 +1,48 @@
+.redirect-body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+.redirect-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.redirect-content {
+  max-width: 28rem;
+}
+
+.redirect-title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.redirect-message {
+  margin: 0;
+}
+
+.redirect-link {
+  color: #818cf8;
+  text-decoration: underline;
+}
+
+.redirect-link:hover,
+.redirect-link:focus {
+  color: #a5b4fc;
+}
+
+.redirect-noscript {
+  text-align: center;
+  padding: 2rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}

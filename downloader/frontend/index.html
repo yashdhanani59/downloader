@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediDown - Download free videos, photos, reels and stories from all platforms</title>
+  <meta id="meta-description" name="description" content="Free YouTube Downloader, Instagram Downloader, Facebook Downloader, TikTok Downloader, Twitter Downloader, Pinterest Downloader, Snapchat Downloader, LinkedIn Downloader, Reddit Downloader â€” fast, secure, no watermark.">
+  <meta name="keywords" content="YouTube downloader, Instagram downloader, TikTok downloader, Facebook video download, Twitter video download, Pinterest video download, Snapchat downloader, LinkedIn downloader, Reddit video download, free online downloader">
+  <link id="canonical-link" rel="canonical" href="https://medidown.com/">
+  <meta property="og:site_name" content="MediDown.com">
+  <meta id="og-title" property="og:title" content="MediDown â€” Free Video Downloader (YouTube, Instagram, TikTok, Facebook)">
+  <meta id="og-description" property="og:description" content="Download videos, reels, shorts, stories & music from all platforms â€” 100% free, fast, and without watermarks.">
+  <meta property="og:type" content="website">
+  <meta id="og-url" property="og:url" content="https://medidown.com/">
+  <meta id="og-image" property="og:image" content="https://medidown.com/static/og-default.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta id="twitter-title" name="twitter:title" content="MediDown â€” Free Universal Video Downloader">
+  <meta id="twitter-description" name="twitter:description" content="Download from YouTube, Instagram, TikTok, Facebook, Twitter, LinkedIn, Reddit, Pinterest & Snapchat.">
+  <meta id="twitter-image" name="twitter:image" content="https://medidown.com/static/og-default.svg">
+  
+
+  <!-- Consolidated SEO Schema for Homepage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "MediDown",
+        "url": "https://medidown.com/",
+        "description": "Download videos, photos, reels and stories from YouTube, Instagram, Facebook, TikTok, Twitter, Pinterest, Snapchat, LinkedIn, Reddit.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://medidown.com/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "url": "https://medidown.com",
+        "logo": "https://medidown.com/static/favicon-512x512.png",
+        "name": "MediDown",
+        "sameAs": [
+          "https://www.facebook.com/medidowncom",
+          "https://www.instagram.com/medidowncom",
+          "https://twitter.com/medidowncom",
+          "https://www.linkedin.com/company/medidown",
+          "https://www.youtube.com/@medidowncom",
+          "https://www.tiktok.com/@medidowncom",
+          "https://www.pinterest.com/medidowncom",
+          "https://www.snapchat.com/add/medidowncom",
+          "https://www.reddit.com/u/medidowncom"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "itemListElement": [
+          { "@type": "SiteNavigationElement", "position": 1, "name": "YouTube Downloader", "url": "https://medidown.com/youtube-downloader.html" },
+          { "@type": "SiteNavigationElement", "position": 2, "name": "Instagram Downloader", "url": "https://medidown.com/instagram-downloader.html" },
+          { "@type": "SiteNavigationElement", "position": 3, "name": "Facebook Downloader", "url": "https://medidown.com/facebook-downloader.html" },
+          { "@type": "SiteNavigationElement", "position": 4, "name": "TikTok Downloader", "url": "https://medidown.com/tiktok-downloader.html" },
+          { "@type": "SiteNavigationElement", "position": 5, "name": "Twitter Downloader", "url": "https://medidown.com/twitter-downloader.html" },
+          { "@type": "SiteNavigationElement", "position": 6, "name": "Pinterest Downloader", "url": "https://medidown.com/pinterest-downloader.html" },
+          { "@type": "SiteNavigationElement", "position": 7, "name": "Snapchat Downloader", "url": "https://medidown.com/snapchat-downloader.html" },
+          { "@type": "SiteNavigationElement", "position": 8, "name": "LinkedIn Downloader", "url": "https://medidown.com/linkedin-downloader.html" },
+          { "@type": "SiteNavigationElement", "position": 9, "name": "Reddit Downloader", "url": "https://medidown.com/reddit-downloader.html" }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://medidown.com/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+<script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/config.js?v=6"></script>
+  <script src="static/app.js?v=6"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --color-youtube: #FF0000;
+      --color-tiktok: #00f2ea;
+      --color-instagram: #C13584;
+      --color-twitter: #000000;
+      --color-facebook: #509cff;
+      --color-snapchat: #FFFC00;
+      --color-pinterest: #E60023;
+      --color-linkedin: #04478a;
+      --color-reddit: #FF4500;
+      --platform-color: var(--color-youtube);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+    .enter-fade-up { opacity: 0; transform: translateY(12px); }
+    .enter-fade-up.in { opacity: 1; transform: translateY(0); transition: opacity .6s ease, transform .6s ease; }
+    .toast { transform: translateY(-8px); opacity: 0; transition: transform .3s ease, opacity .3s ease; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.hide { transform: translateY(-8px); opacity: 0; }
+    .platform-button img, #input-icon-container img { width: 24px; height: 24px; object-fit: contain; }
+    .platform-button.active { background-color: var(--platform-color); border-color: var(--platform-color); color: white; box-shadow: 0 4px 14px 0 rgba(0,0,0,0.2); }
+    .platform-button.active:hover { filter: brightness(1.1); }
+    .platform-button.active[data-key="snapchat"],
+    .platform-button.active[data-key="tiktok"] { color: black; }
+    .submit-button { background-color: var(--platform-color); }
+    .focus-ring:focus { --tw-ring-color: var(--platform-color); box-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); }
+    .download-button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--platform-color), #4F46E5);
+      color: #fff;
+      padding: 0.75rem 1.75rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 12px 25px -10px rgba(79, 70, 229, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .download-button::before {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0));
+    }
+    .download-button span,
+    .download-button svg {
+      position: relative;
+      z-index: 1;
+    }
+    .download-button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow: 0 18px 35px -12px rgba(79, 70, 229, 0.6);
+    }
+    .download-button:active {
+      transform: translateY(0);
+      box-shadow: 0 12px 25px -12px rgba(79, 70, 229, 0.45);
+    }
+    .download-button[data-platform="snapchat"],
+    .download-button[data-platform="tiktok"] {
+      color: black;
+    }
+    .legacy-download {
+      min-width: 150px;
+    }
+    .legacy-preview {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));
+      color: var(--platform-color);
+      padding: 0.65rem 1.4rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.9);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .legacy-preview::before {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0));
+    }
+    .legacy-preview span,
+    .legacy-preview svg {
+      position: relative;
+      z-index: 1;
+    }
+    .legacy-preview:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.02);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 8px 20px -10px rgba(59,130,246,0.4);
+    }
+    .legacy-preview:active {
+      transform: translateY(0);
+    }
+    .animate-fade-in { animation: fadeIn 0.5s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+    @keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 40%, 60% { transform: translate3d(4px, 0, 0); } }
+    #processing-modal { transition: opacity 0.3s ease-in-out; }
+    .history-item { transition: all 0.2s ease; }
+    .history-item:hover { transform: translateX(5px); }
+    .tab-button.active { background-color: var(--platform-color); color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .dark .tab-button.active[data-platform="snapchat"],
+    .dark .tab-button.active[data-platform="tiktok"] { color: black; }
+    .quality-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .quality-card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); }
+  </style>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 min-h-screen font-sans flex flex-col items-center justify-start p-4 transition-colors duration-500">
+  <div id="theme-container" class="absolute top-4 right-4 flex gap-2 z-10">
+    <button id="theme-toggle-btn" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 dark:focus:ring-offset-gray-900 focus:ring-indigo-500">
+      <span id="theme-icon">ðŸŒ™</span>
+    </button>
+  </div>
+
+  <div class="w-full max-w-5xl mx-auto">
+    <header class="text-center my-8 parallax-hero">
+      <h1 id="main-heading" class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-pink-500 enter-fade-up">
+          Universal Media Downloader
+      </h1>
+      <p id="main-subheading" class="text-gray-500 dark:text-gray-400 mt-2 enter-fade-up">
+          Download videos, photos, reels and stories from all platforms
+      </p>
+    </header>
+
+    <nav class="mb-8">
+      <div class="flex flex-wrap justify-center gap-2 md:gap-4">
+        <a href="youtube-downloader.html" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm md:text-base">YouTube Downloader</a>
+        <a href="instagram-downloader.html" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm md:text-base">Instagram Downloader</a>
+        <a href="facebook-downloader.html" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm md:text-base">Facebook Downloader</a>
+        <a href="tiktok-downloader.html" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm md:text-base">TikTok Downloader</a>
+        <a href="twitter-downloader.html" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm md:text-base">Twitter Downloader</a>
+        <a href="pinterest-downloader.html" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm md:text-base">Pinterest Downloader</a>
+        <a href="snapchat-downloader.html" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm md:text-base">Snapchat Downloader</a>
+        <a href="linkedin-downloader.html" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm md:text-base">LinkedIn Downloader</a>
+        <a href="reddit-downloader.html" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm md:text-base">Reddit Downloader</a>
+      </div>
+    </nav>
+
+    <main class="bg-white dark:bg-gray-800 p-6 md:p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700">
+      <div id="platform-selector" class="flex justify-center flex-wrap gap-2 md:gap-4 mb-6"></div>
+
+      <form id="download-form">
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="relative w-full group">
+            <div id="input-icon-container" class="absolute left-3 top-1/2 -translate-y-1/2 transform transition-transform duration-300 group-focus-within:scale-110"></div>
+            <label for="url-input" class="sr-only">Media URL</label>
+            <input type="url" id="url-input" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-gray-100 dark:bg-gray-900/50 border-2 border-gray-300 dark:border-gray-600 rounded-lg pl-12 pr-10 py-3 focus:outline-none transition-all focus-ring" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="status-container" />
+            <button type="button" id="clear-url-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" aria-label="Clear URL input">
+              <span class="text-xl">✖️</span>
+            </button>
+          </div>
+          <button type="button" id="paste-btn" class="w-full sm:w-auto flex items-center justify-center px-4 py-3 rounded-lg font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-all duration-300" title="Paste from clipboard" aria-label="Paste URL">
+            <span class="text-xl">📋</span>
+          </button>
+          <button type="submit" id="submit-btn" class="w-full sm:w-auto flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-white transition-all duration-300 ease-in-out transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 submit-button min-w-[150px]" aria-label="Submit URL to analyze">
+            <span class="text-xl mr-2">⬇️</span>
+            <span>Get Media</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="progress-container" class="mt-3"></div>
+      <div id="status-container" class="mt-2 min-h-[24px] relative"></div>
+      <div id="result-container" class="mt-3"></div>
+
+      <div id="history-panel" class="mt-8 hidden">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-semibold">Recent Downloads</h3>
+          <button id="clear-history-btn" class="text-sm px-3 py-1 bg-red-500 hover:bg-red-600 text-white rounded-md transition-colors">Clear All</button>
+        </div>
+        <div id="history-container" class="space-y-2 max-h-60 overflow-y-auto pr-2"></div>
+      </div>
+    </main>
+    
+    <section id="features" class="my-12">
+        <h2 class="text-3xl font-bold text-center mb-8">Core Features</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-2">High Quality</h3>
+                <p class="text-gray-600 dark:text-gray-400">Download media in its original resolution, up to 4K.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-2">No Watermarks</h3>
+                <p class="text-gray-600 dark:text-gray-400">TikTok videos are saved without any branding or watermarks.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-2">MP3 Conversion</h3>
+                <p class="text-gray-600 dark:text-gray-400">Easily convert and download videos as high-quality MP3 audio files.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-2">Completely Free</h3>
+                <p class="text-gray-600 dark:text-gray-400">Our service is 100% free to use with no hidden costs.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="my-12">
+        <h2 class="text-3xl font-bold text-center mb-8">How It Works</h2>
+        <div class="grid md:grid-cols-3 gap-8 text-center">
+            <div class="flex flex-col items-center">
+                <div class="bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-300 rounded-full w-16 h-16 flex items-center justify-center mb-4 text-3xl font-bold">1</div>
+                <h3 class="text-xl font-semibold mb-2">Paste URL</h3>
+                <p class="text-gray-600 dark:text-gray-400">Copy the URL of the video or image you want to download from your favorite platform.</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="bg-pink-100 dark:bg-pink-900/50 text-pink-600 dark:text-pink-300 rounded-full w-16 h-16 flex items-center justify-center mb-4 text-3xl font-bold">2</div>
+                <h3 class="text-xl font-semibold mb-2">Get Media</h3>
+                <p class="text-gray-600 dark:text-gray-400">Paste the URL into the input box above and click the "Get Media" button to analyze it.</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-300 rounded-full w-16 h-16 flex items-center justify-center mb-4 text-3xl font-bold">3</div>
+                <h3 class="text-xl font-semibold mb-2">Download</h3>
+                <p class="text-gray-600 dark:text-gray-400">Choose your desired format and quality from the list and click the download button to save it.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial & CTA Section removed per request -->
+      </div>
+    </section>
+
+    <section id="faq-section" class="my-12">
+        <h2 class="text-3xl font-bold text-center mb-8">Frequently Asked Questions</h2>
+        <div id="faq-container" class="space-y-4 max-w-3xl mx-auto">
+        </div>
+    </section>
+    
+    <section id="test-links-section" class="my-12">
+        <h2 class="text-3xl font-bold text-center mb-8">Test Links</h2>
+        <div id="test-links-container" class="space-y-4 max-w-4xl mx-auto"></div>
+    </section>
+
+    <footer class="text-center mt-8 text-gray-500 dark:text-gray-400 text-sm">
+      <p class="mb-3">Always respect copyright and the platform's terms of service.</p>
+      <nav class="flex flex-wrap gap-3 justify-center text-xs md:text-sm mb-4">
+        <a href="#youtube" class="hover:underline">YouTube Downloader</a><span aria-hidden="true">•</span>
+        <a href="#instagram" class="hover:underline">Instagram Downloader</a><span aria-hidden="true">•</span>
+        <a href="#facebook" class="hover:underline">Facebook Downloader</a><span aria-hidden="true">•</span>
+        <a href="#tiktok" class="hover:underline">TikTok Downloader</a><span aria-hidden="true">•</span>
+        <a href="#twitter" class="hover:underline">Twitter Downloader</a><span aria-hidden="true">•</span>
+        <a href="#pinterest" class="hover:underline">Pinterest Downloader</a><span aria-hidden="true">•</span>
+        <a href="#snapchat" class="hover:underline">Snapchat Downloader</a><span aria-hidden="true">•</span>
+        <a href="#linkedin" class="hover:underline">LinkedIn Downloader</a><span aria-hidden="true">•</span>
+        <a href="#reddit" class="hover:underline">Reddit Downloader</a>
+      </nav>
+      <div>© <span id="year"></span> MediDown.com — Universal Media Downloader</div>
+      <nav class="flex gap-4 justify-center mt-2">
+          <a href="#privacy" class="hover:underline">Privacy</a>
+          <a href="#terms" class="hover:underline">Terms</a>
+      </nav>
+    </footer>
+
+    <section class="seo-text mt-12 text-center text-sm text-gray-600 dark:text-gray-400 max-w-4xl mx-auto">
+      <p>
+        MediDown is the ultimate free online downloader for
+        <strong>YouTube, Instagram, Facebook, TikTok, Twitter, Pinterest, LinkedIn, Reddit</strong> and
+        <strong>Snapchat</strong>. Download videos, reels, shorts, stories, GIFs, photos, and music in HD MP4 or MP3 â€”
+        fast, secure, and watermark-free. Works on all devices (mobile, tablet, desktop) without software or apps.
+        Trusted by thousands of users worldwide, MediDown is your #1 solution for universal media downloads.
+      </p>
+      <p class="mt-4">
+        <!-- Hashtags for SEO -->
+        #YouTubeDownloader #InstagramDownloader #FacebookDownloader #TikTokDownloader #TwitterDownloader
+        #PinterestDownloader #SnapchatDownloader #LinkedInDownloader #RedditDownloader #FreeDownloader #NoWatermark
+      </p>
+    </section>
+  </div>
+
+  <div id="processing-modal" class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4 opacity-0">
+     <!-- Modal content will be injected by JS -->
+  </div>
+
+  <div id="image-preview-modal" class="hidden fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4">
+     <div class="relative max-w-4xl max-h-full">
+      <button id="close-preview-btn" class="absolute -top-4 -right-4 text-white text-3xl z-10 bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center">Ã—</button>
+      <img id="preview-image" src="" alt="" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"/>
+      <div id="preview-title" class="absolute bottom-4 left-4 right-4 text-white text-center bg-black bg-opacity-50 rounded px-4 py-2"></div>
+    </div>
+  </div>
+
+  <div id="video-preview-modal" class="hidden fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4">
+     <div class="relative max-w-4xl max-h-full">
+      <button id="close-video-preview-btn" class="absolute -top-4 -right-4 text-white text-3xl z-10 bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center">Ã—</button>
+      <video id="preview-video" src="" controls muted class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"></video>
+      <div id="video-preview-title" class="absolute bottom-4 left-4 right-4 text-white text-center bg-black bg-opacity-50 rounded px-4 py-2"></div>
+      <button id="mute-toggle-btn" class="absolute top-4 right-4 text-white text-2xl bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center" title="Toggle mute">ðŸ”‡</button>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    console.log('Script loaded');
+    const config = {
+        platforms: {
+            'youtube': { title: 'YouTube Downloader', subtitle: 'Download YouTube videos, Shorts and audio in MP4/MP3', faqs: [{'q': 'How to download YouTube videos?', 'a': 'Copy the YouTube video URL from the address bar or share button. Paste it into the input field above and click Get Media. Choose your preferred quality and format, then click download.'}, {'q': 'Can I download YouTube videos in MP3 format?', 'a': 'Yes, MediDown supports downloading YouTube videos as MP3 audio files. After analyzing the video, select the audio-only option to download MP3.'}, {'q': 'What is the maximum video quality available for download?', 'a': 'You can download YouTube videos up to 4K resolution (2160p) if the original video supports it. Available formats include MP4 and WebM.'}, {'q': 'Is it free to download YouTube videos?', 'a': 'Yes, MediDown is completely free to use for downloading YouTube videos. No registration or payment required.'}, {'q': 'How long does it take to download a YouTube video?', 'a': 'Download times vary based on video length and quality, but typically take 30 seconds to a few minutes depending on your internet connection.'}] },
+            'instagram': { title: 'Instagram Downloader', subtitle: 'Download Instagram Reels, Stories, Posts and photos', faqs: [{'q': 'How to download Instagram posts?', 'a': 'Copy the Instagram post URL from the browser address bar. Paste it into MediDown and click Get Media to download photos or videos from the post.'}, {'q': 'Can I download Instagram Reels?', 'a': 'Yes, MediDown supports downloading Instagram Reels. Simply paste the Reel URL and select your preferred quality.'}, {'q': 'How to download Instagram Stories?', 'a': 'To download Instagram Stories, you need the direct story URL. Visit the story, copy the URL, and paste it into MediDown for download.'}, {'q': 'Is it possible to download multiple Instagram photos at once?', 'a': 'For carousel posts with multiple images, MediDown provides download links for each photo in the post.'}, {'q': 'Are Instagram downloads private?', 'a': 'All downloads are processed securely and privately. MediDown does not store your downloaded content.'}] },
+            'facebook': { title: 'Facebook Video Downloader', subtitle: 'Download Facebook videos in HD MP4', faqs: [{'q': 'How to download Facebook videos?', 'a': 'Copy the Facebook video URL from the video page or post. Paste it into the downloader and click Get Media to download the video.'}, {'q': 'Can I download Facebook Live videos?', 'a': 'Yes, you can download Facebook Live videos after they have ended. Use the video URL from the post.'}, {'q': 'What video quality options are available for Facebook downloads?', 'a': 'Facebook videos can be downloaded in various qualities up to HD 1080p, depending on the original video quality.'}, {'q': 'Is it free to download Facebook videos?', 'a': 'Yes, downloading Facebook videos with MediDown is completely free with no limitations.'}, {'q': 'How to download videos from Facebook groups?', 'a': 'Copy the video URL from the Facebook group post and paste it into MediDown to download the video.'}] },
+            'tiktok': { title: 'TikTok Downloader', subtitle: 'Download TikTok videos (no watermark) in MP4', faqs: [{'q': 'How to download TikTok videos without watermark?', 'a': 'MediDown automatically downloads TikTok videos without the TikTok watermark. Just paste the video URL and download.'}, {'q': 'Can I download TikTok videos with sound?', 'a': 'Yes, all TikTok video downloads include the original audio. No silent videos.'}, {'q': 'How to download TikTok videos on mobile?', 'a': 'Copy the TikTok video link on your mobile browser, then use MediDown on any device to download the video.'}, {'q': 'What is the video quality for TikTok downloads?', 'a': 'TikTok videos are downloaded in their original quality, typically HD 1080p or lower depending on the creator\'s upload.'}, {'q': 'Is it legal to download TikTok videos?', 'a': 'Downloading TikTok videos for personal use is generally acceptable, but always respect copyright and platform terms.'}] },
+            'twitter': { title: 'Twitter Downloader', subtitle: 'Download Twitter/X videos and GIFs', faqs: [{'q': 'How to download Twitter videos?', 'a': 'Copy the Twitter post URL containing the video. Paste it into MediDown and click Get Media to download the video.'}, {'q': 'Can I download Twitter GIFs?', 'a': 'Yes, MediDown supports downloading Twitter GIFs and converting them to MP4 format for better compatibility.'}, {'q': 'What is the download quality for Twitter videos?', 'a': 'Twitter videos can be downloaded in their original quality, up to HD depending on the uploaded video.'}, {'q': 'How to download videos from Twitter Spaces?', 'a': 'Twitter Spaces are live audio, not video. For video content, use regular Twitter video post URLs.'}, {'q': 'Is downloading Twitter videos free?', 'a': 'Yes, MediDown provides free Twitter video downloads with no registration required.'}] },
+            'pinterest': { title: 'Pinterest Downloader', subtitle: 'Download Pinterest images and videos', faqs: [{'q': 'How to download Pinterest images?', 'a': 'Copy the Pinterest pin URL and paste it into MediDown. Click Get Media to download the high-quality image.'}, {'q': 'Can I download Pinterest videos?', 'a': 'Yes, if a Pinterest pin contains a video, MediDown will provide download options for the video content.'}, {'q': 'What image quality does Pinterest downloader provide?', 'a': 'MediDown downloads Pinterest images in their highest available resolution for best quality.'}, {'q': 'How to download multiple Pinterest pins at once?', 'a': 'Currently, pins must be downloaded individually. Copy each pin URL separately for download.'}, {'q': 'Is Pinterest download free?', 'a': 'Yes, downloading images and videos from Pinterest is completely free with MediDown.'}] },
+            'snapchat': { title: 'Snapchat Downloader', subtitle: 'Download Snapchat public stories and videos', faqs: [{'q': 'How to download Snapchat stories?', 'a': 'Snapchat stories are private. MediDown can only download public Snapchat content if you have the direct URL.'}, {'q': 'Can I download Snapchat videos?', 'a': 'If you have access to a public Snapchat video URL, you can paste it into MediDown to download.'}, {'q': 'What is Snapchat downloader?', 'a': 'MediDown helps download public Snapchat content, though Snapchat\'s privacy features limit access to most content.'}, {'q': 'Is it free to download from Snapchat?', 'a': 'Yes, any downloadable Snapchat content can be downloaded for free using MediDown.'}, {'q': 'How to get Snapchat video URLs?', 'a': 'Snapchat content is designed to be private. Direct URLs are rarely available for download.'}] },
+            'linkedin': { title: 'LinkedIn Downloader', subtitle: 'Download LinkedIn post videos', faqs: [{'q': 'How to download LinkedIn videos?', 'a': 'Copy the LinkedIn post URL containing the video. Paste it into MediDown and click Get Media to download.'}, {'q': 'Can I download LinkedIn articles?', 'a': 'MediDown focuses on video content. For articles, you may need to use other tools or save the page.'}, {'q': 'What video quality is available for LinkedIn downloads?', 'a': 'LinkedIn videos are downloaded in their original quality, typically up to HD 720p or 1080p.'}, {'q': 'Is downloading LinkedIn videos free?', 'a': 'Yes, MediDown provides free downloads for LinkedIn video content.'}, {'q': 'How to download LinkedIn live videos?', 'a': 'Once a LinkedIn Live session ends, you can use the post URL to download the recorded video.'}] },
+            'reddit': { title: 'Reddit Downloader', subtitle: 'Download Reddit post videos and images', faqs: [{'q': 'How to download Reddit videos?', 'a': 'Copy the Reddit post URL that contains the video. Paste it into MediDown and download the video content.'}, {'q': 'Can I download Reddit images?', 'a': 'Yes, MediDown supports downloading images from Reddit posts in high quality.'}, {'q': 'What is the video quality for Reddit downloads?', 'a': 'Reddit videos are downloaded in their original quality, which can be up to 4K for some content.'}, {'q': 'How to download Reddit GIFs?', 'a': 'Reddit GIFs can be downloaded as MP4 video files for better compatibility and smaller file sizes.'}, {'q': 'Is Reddit download free?', 'a': 'Yes, downloading content from Reddit is completely free with MediDown.'}] }
+        }
+    };
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log('DOMContentLoaded fired');
+        // --- Element Cache ---
+        const urlInput = document.getElementById('url-input');
+        const inputIcon = document.getElementById('input-icon-container');
+        const platformSelector = document.getElementById('platform-selector');
+        const downloadForm = document.getElementById('download-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const clearBtn = document.getElementById('clear-url-btn');
+        const pasteBtn = document.getElementById('paste-btn');
+        const statusContainer = document.getElementById('status-container');
+        const resultContainer = document.getElementById('result-container');
+        const historyPanel = document.getElementById('history-panel');
+        const historyContainer = document.getElementById('history-container');
+        const clearHistoryBtn = document.getElementById('clear-history-btn');
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        const themeIcon = document.getElementById('theme-icon');
+        const previewModal = document.getElementById('image-preview-modal');
+        const previewImage = document.getElementById('preview-image');
+        const previewTitle = document.getElementById('preview-title');
+        const closePreviewBtn = document.getElementById('close-preview-btn');
+        const videoPreviewModal = document.getElementById('video-preview-modal');
+        const previewVideo = document.getElementById('preview-video');
+        const videoPreviewTitle = document.getElementById('video-preview-title');
+        const closeVideoPreviewBtn = document.getElementById('close-video-preview-btn');
+        const muteToggleBtn = document.getElementById('mute-toggle-btn');
+
+        // --- State ---
+        let currentPlatform = 'youtube';
+        let currentTaskCancel = null;
+
+        // --- Platform Details ---
+        const platformDetails = {
+            youtube: { iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/64px-YouTube_full-color_icon_%282017%29.svg.png', name: 'YouTube', colorVar: '--color-youtube', placeholder: 'https://www.youtube.com/watch?v=...' },
+            instagram: { iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png', name: 'Instagram', colorVar: '--color-instagram', placeholder: 'https://www.instagram.com/p/...' },
+            facebook: { iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg', name: 'Facebook', colorVar: '--color-facebook', placeholder: 'https://www.facebook.com/.../videos/...' },
+            tiktok: { iconUrl: 'https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/tiktok-icon.svg', name: 'TikTok', colorVar: '--color-tiktok', placeholder: 'https://www.tiktok.com/@user/video/...' },
+            twitter: { iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/5/53/X_logo_2023_original.svg', name: 'Twitter', colorVar: '--color-twitter', placeholder: 'https://twitter.com/.../status/...' },
+            pinterest: { iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/08/Pinterest-logo.png', name: 'Pinterest', colorVar: '--color-pinterest', placeholder: 'https://www.pinterest.com/pin/...' },
+            snapchat: { iconUrl: 'https://upload.wikimedia.org/wikipedia/en/c/c4/Snapchat_logo.svg', name: 'Snapchat', colorVar: '--color-snapchat', placeholder: 'https://www.snapchat.com/...' },
+            linkedin: { iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg', name: 'LinkedIn', colorVar: '--color-linkedin', placeholder: 'https://www.linkedin.com/feed/update/urn:li:activity:...' },
+            reddit: { iconUrl: "https://upload.wikimedia.org/wikipedia/en/b/bd/Reddit_Logo_Icon.svg", name: 'Reddit', colorVar: '--color-reddit', placeholder: 'https://www.reddit.com/r/.../comments/...' },
+        };
+
+        // --- API Configuration ---
+        const API_BASE = window.__CONFIG?.API_BASE || window.APP_CONFIG?.API_BASE || 'https://medidown-backend.onrender.com';
+        
+        // --- Validation & Helpers ---
+        const URL_PATTERNS = {
+            youtube: /(youtube\.com|youtu\.be)/i,
+            instagram: /instagram\.com/i,
+            facebook: /(facebook\.com|fb\.watch)/i,
+            tiktok: /tiktok\.com/i,
+            twitter: /(twitter\.com|x\.com)/i,
+            pinterest: /pinterest\.com/i,
+            snapchat: /snapchat\.com/i,
+            linkedin: /linkedin\.com/i,
+            reddit: /reddit\.com/i,
+        };
+        function detectPlatformFromUrl(url){
+            try { const u = new URL(url); const h = (u.hostname + u.pathname).toLowerCase();
+                for (const [k, rx] of Object.entries(URL_PATTERNS)) { if (rx.test(h)) return k; }
+            } catch(_) {}
+            return null;
+        }
+        function isLikelyValidUrl(url){
+            try { const u = new URL(url); return ['http:', 'https:'].includes(u.protocol); } catch(_) { return false; }
+        }
+        function validateInputUrl(url){
+            if (!isLikelyValidUrl(url)) return { valid: false, reason: 'Please enter a valid http(s) URL.' };
+            const plat = detectPlatformFromUrl(url);
+            if (!plat) return { valid: false, reason: 'Unsupported URL. Try YouTube, Instagram, Facebook, TikTok, Twitter, Pinterest, LinkedIn, Reddit.' };
+            return { valid: true, platform: plat };
+        }
+        const processingModal = document.getElementById('processing-modal');
+        function showProcessing(message){
+            if (!processingModal) return;
+            processingModal.innerHTML = `<div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-2xl text-center max-w-sm w-full">
+                <div class="mb-3 animate-spin text-3xl">â³</div>
+                <div class="font-semibold">${message || 'Working...'}</div>
+                <div class="mt-2 text-sm text-gray-500 dark:text-gray-400">Please keep this tab open.</div>
+                <div class="mt-4"><button id="processing-cancel-btn" class="text-sm bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded">Cancel</button></div>
+            </div>`;
+            processingModal.classList.remove('hidden');
+            requestAnimationFrame(()=>{ processingModal.style.opacity = '1'; });
+            setTimeout(()=>{
+                const btn = document.getElementById('processing-cancel-btn');
+                if (btn) btn.addEventListener('click', ()=> currentTaskCancel && currentTaskCancel());
+            },0);
+        }
+        function hideProcessing(){
+            if (!processingModal) return;
+            processingModal.style.opacity = '0';
+            setTimeout(()=>processingModal.classList.add('hidden'), 250);
+        }
+        if (processingModal) {
+            processingModal.addEventListener('click', (e) => {
+                // allow clicking outside inner card to cancel
+                if (e.target === processingModal) {
+                    if (currentTaskCancel) currentTaskCancel();
+                }
+            });
+        }
+        function openVideoPreview(url, title) {
+            if (!videoPreviewModal || !previewVideo) return;
+            previewVideo.src = url;
+            videoPreviewTitle.textContent = title;
+            videoPreviewModal.classList.remove('hidden');
+            requestAnimationFrame(() => videoPreviewModal.style.opacity = '1');
+        }
+        function closeVideoPreview() {
+            if (!videoPreviewModal || !previewVideo) return;
+            videoPreviewModal.style.opacity = '0';
+            setTimeout(() => {
+                videoPreviewModal.classList.add('hidden');
+                previewVideo.src = '';
+            }, 250);
+        }
+        function checkBackendHealth(){
+            fetch(`${API_BASE}/health`).catch(()=>{
+                if (typeof showStatus === 'function') showStatus('Backend unreachable. Start the server at ' + API_BASE, 'error');
+            });
+        }
+        
+        // --- Transform Backend Response ---
+        const transformBackendResponse = (backendData, platform, url) => {
+            const transformed = {
+                title: backendData.title || 'Unknown Media',
+                thumbnail: backendData.thumbnail,
+                media_type: backendData.media_type || 'video',
+                author: backendData.author || backendData.uploader || backendData.channel
+            };
+
+            // Handle new backend format: group by formats array
+            if (Array.isArray(backendData.formats) && backendData.formats.length > 0) {
+                const videoFormats = backendData.formats.filter(f => f.vcodec && f.vcodec !== 'none');
+                const audioFormats = backendData.formats.filter(f => f.acodec && f.acodec !== 'none' && (!f.vcodec || f.vcodec === 'none'));
+
+                if (videoFormats.length > 0) {
+                    transformed.mp4 = videoFormats.map(f => ({
+                        quality: f.resolution || f.format_note || (f.height ? `${f.height}p` : 'Video'),
+                        ext: f.ext || 'mp4',
+                        filesize_mb: f.filesize ? Math.round(f.filesize / (1024 * 1024)) : null,
+                        is_progressive: !f.acodec || f.acodec === 'none' ? false : true,
+                        url: null, // will be downloaded via API
+                        format_id: f.format_id
+                    }));
+                }
+
+                if (audioFormats.length > 0) {
+                    transformed.mp3 = audioFormats.map(f => ({
+                        quality: f.format_note || (f.tbr ? `${f.tbr} kbps` : 'Audio'),
+                        ext: f.ext || 'mp3',
+                        filesize_mb: f.filesize ? Math.round(f.filesize / (1024 * 1024)) : null,
+                        url: null,
+                        format_id: f.format_id
+                    }));
+                }
+            }
+
+            // Map video formats from backend mp4 list (preferred structure)
+            if (Array.isArray(backendData.mp4) && backendData.mp4.length > 0) {
+                transformed.mp4 = backendData.mp4.map(f => ({
+                    quality: f.quality || (f.height ? `${f.height}p` : 'Video'),
+                    ext: (f.ext || 'mp4').toString().toLowerCase(),
+                    filesize_mb: f.filesize_mb || f.estimated_size_mb || null,
+                    is_progressive: !!f.is_progressive,
+                    url: f.url,
+                    format_id: f.format_id || f.id || f.itag || null
+                }));
+            }
+
+            // Fallback: older shape with progressive_formats
+            if ((!transformed.mp4 || transformed.mp4.length === 0) && Array.isArray(backendData.progressive_formats)) {
+                transformed.mp4 = backendData.progressive_formats.map(format => ({
+                    quality: format.quality || `${format.format_id}p`,
+                    ext: (format.ext || 'mp4').toString().toLowerCase(),
+                    filesize_mb: format.filesize ? Math.round(format.filesize / (1024 * 1024)) : null,
+                    is_progressive: true,
+                    url: format.direct_url,
+                    format_id: format.format_id || null
+                }));
+            }
+
+            // Map audio formats from backend mp3 list (include both instant and server-side MP3 entries)
+            if (Array.isArray(backendData.mp3) && backendData.mp3.length > 0) {
+                transformed.mp3 = backendData.mp3.map(a => ({
+                    quality: a.quality || (a.bitrate ? `${a.bitrate} kbps` : 'Audio'),
+                    ext: (a.ext || 'mp3').toString().toLowerCase(),
+                    filesize_mb: a.filesize_mb || a.estimated_size_mb || null,
+                    url: a.url || null, // may be absent for server-side conversion
+                    format_id: a.format_id || a.id || null
+                }));
+            }
+
+            // Images: use images/jpg/photos arrays from backend
+            const imagesSrc = backendData.images || backendData.jpg || backendData.photos;
+            if (Array.isArray(imagesSrc) && imagesSrc.length > 0) {
+                transformed.images = imagesSrc
+                    .filter(img => img.url)
+                    .map(img => ({
+                        url: img.url,
+                        width: img.width || 1080,
+                        height: img.height || 1080,
+                        ext: (img.ext || 'jpg').toString().toLowerCase()
+                    }));
+            } else if (backendData.media_type === 'image' && backendData.thumbnail) {
+                transformed.images = [{ url: backendData.thumbnail, width: 1080, height: 1080, ext: 'jpg' }];
+            }
+
+            // Multi-item support: enrich each item with a best-guess URL for existing UI
+            if (Array.isArray(backendData.items) && backendData.items.length > 0) {
+                transformed.items = backendData.items.map(it => {
+                    const formats = Array.isArray(it.formats) ? it.formats : [];
+                    const img = formats.find(f => f.type === 'image' && f.url);
+                    const vid = formats.find(f => f.type === 'video' && f.url && (f.is_progressive || true));
+                    return {
+                        ...it,
+                        url: (img && img.url) || (vid && vid.url) || it.url || null,
+                        width: img && img.width,
+                        height: img && img.height,
+                        ext: (img && (img.ext || 'jpg')) || (vid && (vid.ext || 'mp4')) || 'jpg'
+                    };
+                });
+            }
+
+            return transformed;
+        };
+
+        // --- Progress Manager ---
+        const progressManager = {
+            createProgressBar(id, title) {
+                const container = document.getElementById('progress-container');
+                const element = document.createElement('div');
+                element.className = 'bg-white dark:bg-gray-700 rounded-xl p-4 mb-4 shadow-lg animate-fade-in';
+                element.innerHTML = `<div class="flex items-center justify-between"><div class="font-bold text-gray-800 dark:text-gray-200">${title}</div><button id="cancel-task-btn" class="text-sm bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded">Cancel</button></div><div class="bg-gray-200 dark:bg-gray-600 rounded-full h-2.5 mt-2"><div class="progress-fill bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div></div><div class="status text-sm mt-1 text-gray-600 dark:text-gray-400">Starting...</div>`;
+                container.innerHTML = '';
+                container.appendChild(element);
+                return { element };
+            },
+            updateProgress(progressData, percentage, status) {
+                if (!progressData) return;
+                progressData.element.querySelector('.progress-fill').style.width = `${percentage}%`;
+                progressData.element.querySelector('.status').textContent = status;
+            },
+            removeProgressBar(id) {
+                const container = document.getElementById('progress-container');
+                 setTimeout(() => { container.innerHTML = ''; }, 3000);
+            }
+        };
+
+        // --- Task helper (client-generated task_id + polling + cancel) ---
+        async function startTask({ apiPath, payload, progressTitle, onDone }) {
+            const taskId = crypto.randomUUID();
+            const progressData = progressManager.createProgressBar('task', progressTitle || 'Working...');
+            showProcessing(progressTitle || 'Working...');
+
+            let interval = null;
+            let aborted = false;
+            const abortController = new AbortController();
+
+            // expose cancel to UI (Cancel button or modal close can call it)
+            currentTaskCancel = () => {
+                try { aborted = true; abortController.abort(); } catch(_) {}
+                try { if (interval) clearInterval(interval); } catch(_) {}
+                try { progressManager.removeProgressBar('task'); } catch(_) {}
+                try { hideProcessing(); } catch(_) {}
+                currentTaskCancel = null;
+            };
+
+            // wire Cancel button inside progress bar
+            setTimeout(() => {
+                const cancelBtn = document.getElementById('cancel-task-btn');
+                if (cancelBtn) cancelBtn.addEventListener('click', () => currentTaskCancel && currentTaskCancel());
+            }, 0);
+
+            try {
+                const fetchPromise = fetch(`${API_BASE}${apiPath}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ...payload, task_id: taskId }),
+                    signal: abortController.signal,
+                });
+                interval = setInterval(async () => {
+                    try {
+                        const p = await fetch(`${API_BASE}/api/progress/${taskId}`);
+                        const prog = await p.json();
+                        if (prog.status === 'finished') {
+                            clearInterval(interval);
+                            progressManager.updateProgress(progressData, 100, 'Ready');
+                        } else if (prog.status === 'downloading') {
+                            const perc = parseFloat((prog.percentage || '0').replace('%', '')) || 0;
+                            progressManager.updateProgress(progressData, perc, `${progressTitle || 'Working'}... ${prog.speed || ''} ETA ${prog.eta || ''}`);
+                        } else if (prog.status === 'error') {
+                            clearInterval(interval);
+                            throw new Error('Failed');
+                        }
+                    } catch (e) {
+                        if (interval) clearInterval(interval);
+                    }
+                }, 1000);
+                const r = await fetchPromise;
+                if (aborted) return; // user canceled
+                if (!r.ok) { throw new Error(`${apiPath} failed: ${r.status}`); }
+                const data = await r.json();
+                if (typeof onDone === 'function') await onDone(data);
+            } finally {
+                currentTaskCancel = null;
+                hideProcessing();
+                progressManager.removeProgressBar('task');
+            }
+        }
+
+        // --- UI Functions ---
+        function showStatus(message, type = 'info') {
+            const color = type === 'error' ? 'bg-red-100 text-red-700 dark:bg-red-900/50' : 'bg-green-100 text-green-700 dark:bg-green-900/50';
+            const toast = document.createElement('div');
+            toast.className = `${color} rounded-lg p-3 toast`;
+            toast.textContent = message;
+            statusContainer.innerHTML = '';
+            statusContainer.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.add('show'));
+            setTimeout(() => { toast.classList.add('hide'); setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+
+        // Track last analyzed for download handling
+        function setResultActionsDisabled(disabled) {
+            if (!resultContainer) return;
+            // Toggle all download/copy controls
+            const buttons = resultContainer.querySelectorAll('.download-button, .copy-link-btn');
+            buttons.forEach(btn => {
+                if (disabled) {
+                    btn.setAttribute('disabled', 'disabled');
+                    btn.classList.add('opacity-50', 'cursor-not-allowed', 'pointer-events-none');
+                } else {
+                    btn.removeAttribute('disabled');
+                    btn.classList.remove('opacity-50', 'cursor-not-allowed', 'pointer-events-none');
+                }
+            });
+            // Dim the entire result card and block interactions
+            if (disabled) {
+                resultContainer.classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                resultContainer.classList.remove('opacity-50', 'pointer-events-none');
+            }
+        }
+
+        const lastAnalyzed = { url: '', platform: 'youtube', title: '', info: null };
+
+        // Filename helper
+        function sanitizeFilename(title, ext) {
+            const base = (title || 'media').toString().replace(/[^a-z0-9\-\_\s]/gi, '').trim().replace(/\s+/g, '_').slice(0, 80) || 'media';
+            return `${base}.${(ext || 'mp4').toLowerCase()}`;
+        }
+
+        async function analyze(url, platform) {
+            // Validate URL and auto-select platform if needed
+            const check = validateInputUrl(url);
+            if (!check.valid) { showStatus(check.reason, 'error'); return; }
+            const finalPlatform = platformDetails[platform] ? platform : (check.platform || 'youtube');
+
+            submitBtn.disabled = true;
+            setResultActionsDisabled(true);
+            const progressData = progressManager.createProgressBar('analysis', `Analyzing ${finalPlatform} URL...`);
+            showProcessing('Analyzing link...');
+            // disable submit while analyzing
+            submitBtn.setAttribute('disabled', 'disabled');
+            submitBtn.title = 'Please wait for analysis to complete';
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 20;
+                if (progress >= 95) progress = 95;
+                progressManager.updateProgress(progressData, progress, 'Fetching media info...');
+            }, 300);
+
+            try {
+                // Call real API
+                const response = await fetch(`${API_BASE}/api/analyze`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url, platform: finalPlatform })
+                });
+                if (!response.ok) {
+                    const txt = await response.text();
+                    throw new Error(`Analyze failed (${response.status}). ${txt?.slice(0,160)}`);
+                }
+                const backendData = await response.json();
+
+                // Transform backend response to frontend format
+                const result = transformBackendResponse(backendData, finalPlatform, url);
+
+                // Save context for downloads
+                lastAnalyzed.url = url;
+                lastAnalyzed.platform = finalPlatform;
+                lastAnalyzed.title = result.title || 'media';
+                lastAnalyzed.info = result;
+
+                clearInterval(interval);
+                progressManager.updateProgress(progressData, 100, 'Analysis Complete!');
+                renderResult(result);
+                addToHistory(url, result.title);
+                progressManager.removeProgressBar('analysis');
+                setResultActionsDisabled(false);
+            } catch (error) {
+                clearInterval(interval);
+                progressManager.removeProgressBar('analysis');
+                showStatus(error.message || 'Analysis error', 'error');
+                setResultActionsDisabled(false);
+            } finally {
+                hideProcessing();
+                submitBtn.disabled = false;
+                submitBtn.removeAttribute('title');
+            }
+        }
+        
+        function renderResult(info) {
+             const title = info.title || 'Unknown';
+             const thumb = info.thumbnail;
+             const mediaType = info.media_type;
+
+             let contentHtml = '';
+
+             const handleDownload = async (format) => {
+                console.log('handleDownload called with format:', format);
+                const filename = sanitizeFilename(lastAnalyzed.title, format.ext);
+
+                // All downloads are now direct downloads using direct_url
+                if (format.direct_url) {
+                    console.log('Starting direct download...');
+                    const link = document.createElement('a');
+                    link.href = format.direct_url;
+                    link.download = filename;
+                    link.target = '_blank';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                } else {
+                    console.error('No direct download URL available for format:', format);
+                    alert('Direct download not available for this format.');
+                }
+             };
+
+             // Handle multiple items (carousels, profiles)
+             if (info.items && info.items.length > 1) {
+                 contentHtml = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${info.items.map((item, i) => {
+                     const itemTitle = item.title || `${title} - Item ${i+1}`;
+                     const itemThumb = item.thumbnail || thumb;
+                     const itemMediaType = item.media_type || mediaType;
+
+                     if (itemMediaType === 'image') {
+                         return `
+                             <div class="quality-card bg-white dark:bg-gray-700/50 rounded-xl p-4 shadow">
+                                 <img src="${item.url || itemThumb}" alt="${itemTitle}" class="w-full h-48 object-cover rounded mb-3 cursor-pointer" onclick="openImagePreview('${item.url || itemThumb}', '${itemTitle}')"/>
+                                 <div class="flex justify-between items-center text-sm text-gray-600 dark:text-gray-300">
+                                    <span>${item.width || 1080}x${item.height || 1080} .${(item.ext || 'jpg').toUpperCase()}</span>
+                                    <a href="#" class="download-button text-white font-bold py-2 px-4 rounded-lg" data-url="${item.url || itemThumb}" data-title="${itemTitle}" data-ext="${item.ext || 'jpg'}">Download</a>
+                                 </div>
+                             </div>
+                         `;
+                     } else {
+                         // Video item in carousel
+                         return `
+                             <div class="quality-card bg-white dark:bg-gray-700/50 rounded-xl p-4 shadow">
+                                 <img src="${itemThumb}" alt="${itemTitle}" class="w-full h-48 object-cover rounded mb-3"/>
+                                 <div class="font-bold text-lg mb-2">${itemTitle}</div>
+                                 <div class="text-sm text-gray-500 dark:text-gray-400 mb-3">${itemMediaType} - ${item.formats || 0} formats</div>
+                                 <a href="#" class="download-button text-white font-bold py-2 px-4 rounded-lg w-full text-center" data-title="${itemTitle}" data-ext="${item.ext || 'mp4'}" ${item.url ? `data-url='${item.url}'` : (item.progressive_formats?.[0]?.direct_url ? `data-url='${item.progressive_formats?.[0]?.direct_url}'` : '')}>Download</a>
+                             </div>
+                         `;
+                     }
+                 }).join('')}</div>`;
+             } else if (mediaType === 'image') {
+                 contentHtml = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${(info.images || []).map((img, i) => `
+                     <div class="quality-card bg-white dark:bg-gray-700/50 rounded-xl p-4 shadow">
+                         <img src="${img.url}" alt="image ${i+1}" class="w-full h-48 object-cover rounded mb-3 cursor-pointer" onclick="openImagePreview('${img.url}', '${title} - Image ${i+1}')"/>
+                         <div class="flex justify-between items-center text-sm text-gray-600 dark:text-gray-300">
+                            <span>${img.width}x${img.height} .${img.ext.toUpperCase()}</span>
+                            <a href="${API_BASE}/api/passthrough?url=${encodeURIComponent(img.url)}&filename=${encodeURIComponent(sanitizeFilename(`${title} - Image ${i+1}`, img.ext || 'jpg'))}" download class="download-button text-white font-bold py-2 px-4 rounded-lg">Download</a>
+                         </div>
+                     </div>
+                 `).join('')}</div>`;
+             } else {
+
+                 const getResolutionValue = (format) => {
+                    const parseHeight = (value) => {
+                        const parsed = parseInt(value, 10);
+                        return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+                    };
+
+                    if (format.height !== undefined) {
+                        const directHeight = parseHeight(format.height);
+                        if (directHeight !== null) {
+                            return directHeight;
+                        }
+                    }
+
+                    if (typeof format.resolution === 'string') {
+                        const resolutionParts = format.resolution.toLowerCase().split('x');
+                        if (resolutionParts.length === 2) {
+                            const heightFromResolution = parseHeight(resolutionParts[1]);
+                            if (heightFromResolution !== null) {
+                                return heightFromResolution;
+                            }
+                        }
+                    }
+
+                    const fallbackSource = format.quality || format.format_note || '';
+                    const qualityMatch = fallbackSource.match(/(\d+)[pP]/);
+                    if (qualityMatch) {
+                        return parseInt(qualityMatch[1], 10);
+                    }
+
+                    return Number.MAX_SAFE_INTEGER;
+                };
+
+                const sortedVideoFormats = [...(info.mp4 || [])].sort((a, b) => {
+                    const resolutionDifference = getResolutionValue(a) - getResolutionValue(b);
+                    if (resolutionDifference !== 0) {
+                        return resolutionDifference;
+                    }
+                    if (Boolean(a.is_progressive) === Boolean(b.is_progressive)) {
+                        return 0;
+                    }
+                    return a.is_progressive ? -1 : 1;
+                });
+
+                const videoFormats = sortedVideoFormats.map(f => `
+                    <div class="quality-card bg-white dark:bg-gray-700/50 rounded-xl p-4 shadow flex justify-between items-center gap-3">
+                        <div>
+                            <div class="font-bold text-lg">${f.quality}</div>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">${f.ext.toUpperCase()} - ${f.filesize_mb || 'Unknown'}MB</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            ${f.url ? `<button class="preview-button legacy-preview" data-url='${f.url}' data-title='${title} - ${f.quality}'><span>â–¶</span><span>Preview</span></button>` : ''}
+                            ${f.url ? `<a href="#" class="download-button legacy-download" data-url='${f.url}' data-title='${title}' data-ext='${f.ext}'><span>â¬‡</span><span>Download</span></a>` : `<button class="download-button legacy-download" data-f='${JSON.stringify(f).replace(/'/g, "&apos;")}' ><span>â¬‡</span><span>Download</span></button>`}
+                        </div>
+                    </div>
+                 `).join('');
+                 const audioFormats = (info.mp3 || []).map(f => `
+                    <div class="quality-card bg-white dark:bg-gray-700/50 rounded-xl p-4 shadow flex justify-between items-center">
+                        <div>
+                            <div class="font-bold text-lg">${f.quality}</div>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">${f.ext.toUpperCase()} - ${f.filesize_mb || 'Unknown'}MB</div>
+                        </div>
+                        <button class="download-button text-white font-bold py-2 px-4 rounded-lg" data-f='${JSON.stringify(f).replace(/'/g, "&apos;")}' >Download</button>
+                    </div>
+                 `).join('');
+
+                 contentHtml = `
+                    <div class="mb-4">
+                        <div class="flex bg-gray-100 dark:bg-gray-900/50 rounded-lg p-1 w-fit mb-4">
+                            <button class="tab-button active py-2 px-4 font-semibold rounded-md" data-tab="video">Video</button>
+                            <button class="tab-button py-2 px-4 font-semibold rounded-md" data-tab="audio">Audio</button>
+                        </div>
+                        <div id="video-tab" class="py-4 grid grid-cols-1 md:grid-cols-2 gap-4">${videoFormats || '<p>No video formats found.</p>'}</div>
+                        <div id="audio-tab" class="py-4 grid grid-cols-1 md:grid-cols-2 gap-4 hidden">${audioFormats || '<p>No audio formats found.</p>'}</div>
+                    </div>
+                 `;
+             }
+
+            resultContainer.innerHTML = `
+                <div class="animate-fade-in">
+                    <div class="bg-white dark:bg-gray-700/50 rounded-xl p-6 mb-6 shadow-lg flex flex-col md:flex-row gap-6 items-center">
+                        <img src="${thumb}" alt="thumbnail" class="w-full md:w-48 h-auto object-cover rounded-lg"/>
+                        <h2 class="text-2xl font-bold text-center md:text-left">${title}</h2>
+                    </div>
+                    ${contentHtml}
+                </div>
+            `;
+            
+            resultContainer.querySelectorAll('.tab-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    const tab = button.dataset.tab;
+                    console.log('Tab clicked:', tab);
+                    resultContainer.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    resultContainer.querySelectorAll('[id$="-tab"]').forEach(content => {
+                        content.id === `${tab}-tab` ? content.classList.remove('hidden') : content.classList.add('hidden');
+                    });
+                    console.log('Switched to tab:', tab);
+                });
+            });
+
+            // Attach download handlers after rendering (buttons and anchors)
+            const downloadButtons = resultContainer.querySelectorAll('.download-button');
+            console.log('Found', downloadButtons.length, 'download buttons/links');
+            downloadButtons.forEach(el => {
+                el.addEventListener('click', (e) => {
+                    const dataF = el.getAttribute('data-f');
+                    const directUrl = el.getAttribute('data-url');
+                    const titleAttr = el.getAttribute('data-title');
+                    const extAttr = el.getAttribute('data-ext') || 'mp4';
+
+                    if (dataF) {
+                        e.preventDefault();
+                        try {
+                            const fmt = JSON.parse(dataF.replace(/&apos;/g, "'"));
+                            if (fmt) handleDownload(fmt);
+                        } catch (err) {
+                            console.log('Parse error:', err);
+                        }
+                        return;
+                    }
+
+                    if (directUrl) {
+                        e.preventDefault();
+                        const filename = sanitizeFilename(titleAttr || lastAnalyzed.title || 'media', extAttr);
+                        const href = `${API_BASE}/api/passthrough?url=${encodeURIComponent(directUrl)}&filename=${encodeURIComponent(filename)}`;
+                        window.location.href = href;
+                        return;
+                    }
+
+                    // No data-f and no direct URL -> avoid dead link, fallback to instant 'best' or notify
+                    e.preventDefault();
+                    try {
+                        const platform = lastAnalyzed.platform || 'youtube';
+                        const srcUrl = lastAnalyzed.url;
+                        const filename = sanitizeFilename(titleAttr || lastAnalyzed.title || 'media', extAttr);
+                        if (srcUrl) {
+                            const streamUrl = `${API_BASE}/api/v2/${platform}/instant?url=${encodeURIComponent(srcUrl)}&format_id=best&filename=${encodeURIComponent(filename)}`;
+                            window.open(streamUrl, '_blank');
+                        } else {
+                            showStatus('No direct link available. Please analyze the URL first.', 'error');
+                        }
+                    } catch (_) {
+                        showStatus('Cannot start download for this item.', 'error');
+                    }
+                });
+            });
+
+            const previewButtons = resultContainer.querySelectorAll('.preview-button');
+            previewButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const url = btn.getAttribute('data-url');
+                    const title = btn.getAttribute('data-title');
+                    openVideoPreview(url, title);
+                });
+            });
+
+            // Copy link buttons (for power users / external managers)
+            const copyBtns = resultContainer.querySelectorAll('.copy-link-btn');
+            copyBtns.forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const link = btn.getAttribute('data-url');
+                    try {
+                        await navigator.clipboard.writeText(link);
+                        showStatus('Direct link copied to clipboard');
+                    } catch(_) {
+                        showStatus('Unable to copy. Please copy manually.', 'error');
+                    }
+                });
+            });
+        }
+
+        function addToHistory(url, title) {
+            let history = JSON.parse(localStorage.getItem('mediaHistory') || '[]');
+            history = history.filter(item => item.url !== url);
+            history.unshift({ url, title: title || "Untitled Media", date: new Date().toISOString() });
+            if (history.length > 5) history.pop();
+            localStorage.setItem('mediaHistory', JSON.stringify(history));
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const history = JSON.parse(localStorage.getItem('mediaHistory') || '[]');
+            if (history.length > 0) {
+                historyPanel.classList.remove('hidden');
+                historyContainer.innerHTML = history.map(item => `
+                    <div class="history-item flex justify-between items-center p-3 bg-gray-100 dark:bg-gray-700/50 rounded-lg transition-transform">
+                        <div>
+                            <div class="font-semibold text-sm truncate max-w-[200px] sm:max-w-md">${item.title}</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400 truncate max-w-[200px] sm:max-w-md">${item.url}</div>
+                        </div>
+                        <button class="rerun-btn text-xs bg-blue-500 hover:bg-blue-600 text-white px-3 py-1.5 rounded-md" data-url="${item.url}">Analyze</button>
+                    </div>
+                `).join('');
+                
+                historyContainer.querySelectorAll('.rerun-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        urlInput.value = btn.dataset.url;
+                        downloadForm.dispatchEvent(new Event('submit'));
+                    });
+                });
+                
+            } else {
+                historyPanel.classList.add('hidden');
+            }
+        }
+        
+        clearHistoryBtn.addEventListener('click', () => {
+            localStorage.removeItem('mediaHistory');
+            renderHistory();
+        });
+
+        function updateUIForPlatform(platformKey) {
+            const details = config.platforms[platformKey] || config.platforms.youtube;
+            document.title = details.title;
+            document.getElementById('meta-description').setAttribute('content', details.subtitle);
+            document.getElementById('main-heading').textContent = details.title;
+            document.getElementById('main-subheading').textContent = details.subtitle;
+            renderFaqs(platformKey);
+        }
+
+        function renderFaqs(platformKey) {
+            const faqContainer = document.getElementById('faq-container');
+            const faqs = config.platforms[platformKey]?.faqs || [];
+            if (!faqContainer) return;
+            faqContainer.innerHTML = faqs.map(faq => `
+                <details class="bg-white dark:bg-gray-700/50 p-4 rounded-lg shadow-sm cursor-pointer">
+                    <summary class="font-semibold text-lg">${faq.q}</summary>
+                    <p class="mt-2 text-gray-600 dark:text-gray-400">${faq.a}</p>
+                </details>
+            `).join('');
+        }
+        
+        function setPlatformColor(key){ 
+            if (platformDetails[key]) {
+                document.documentElement.style.setProperty('--platform-color', getComputedStyle(document.documentElement).getPropertyValue(platformDetails[key].colorVar)); 
+            }
+        }
+        
+        function setPlatformPlaceholder(key){ 
+             if (platformDetails[key] && urlInput) {
+                urlInput.placeholder = platformDetails[key].placeholder; 
+             }
+        }
+        
+        function setInputIcon(key){ 
+             if (platformDetails[key] && inputIcon) {
+                inputIcon.innerHTML = `<img alt="${key}" src="${platformDetails[key].iconUrl}"/>`; 
+             }
+        }
+
+        function renderPlatforms(){
+            if (!platformSelector) return;
+            platformSelector.innerHTML = '';
+            Object.entries(platformDetails).forEach(([key, v]) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.key = key;
+                btn.className = 'platform-button flex items-center gap-2 px-3 py-2 border-2 border-gray-200 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-900/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors';
+                btn.innerHTML = `<img src="${v.iconUrl}" alt="${v.name}"><span class="font-medium">${v.name}</span>`;
+                if (key === currentPlatform) btn.classList.add('active');
+                
+                btn.addEventListener('click', () => {
+                    currentPlatform = key;
+                    document.querySelectorAll('.platform-button').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    setPlatformColor(key); 
+                    setPlatformPlaceholder(key); 
+                    setInputIcon(key);
+                    updateUIForPlatform(key);
+                });
+                platformSelector.appendChild(btn);
+            });
+            setPlatformColor(currentPlatform); 
+            setPlatformPlaceholder(currentPlatform); 
+            setInputIcon(currentPlatform);
+            updateUIForPlatform(currentPlatform);
+        }
+
+        function openImagePreview(imageUrl, title) {
+            previewImage.src = imageUrl;
+            previewTitle.textContent = title;
+            previewModal.classList.remove('hidden');
+        }
+
+        function closeImagePreview() {
+            previewModal.classList.add('hidden');
+        }
+
+        downloadForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const url = urlInput.value.trim();
+          if (!url){ urlInput.classList.add('animate-shake'); setTimeout(()=>urlInput.classList.remove('animate-shake'), 500); showStatus('Please paste a URL first.', 'error'); return; }
+          const guess = detectPlatformFromUrl(url);
+          if (guess && guess !== currentPlatform) {
+            // auto-switch platform UI for clarity
+            const btn = document.querySelector(`.platform-button[data-key="${guess}"]`);
+            if (btn) btn.click();
+          }
+          checkBackendHealth();
+          analyze(url, currentPlatform);
+        });
+        
+        pasteBtn.addEventListener('click', async () => {
+            try { 
+                const text = await navigator.clipboard.readText();
+                urlInput.value = text;
+                clearBtn.classList.remove('hidden');
+            } catch(err) {
+                console.error('Failed to read clipboard');
+            }
+        });
+
+        clearBtn.addEventListener('click', () => {
+            urlInput.value = '';
+            clearBtn.classList.add('hidden');
+        });
+        
+        urlInput.addEventListener('input', () => {
+            clearBtn.classList.toggle('hidden', !urlInput.value);
+        });
+
+        function setTheme(mode){
+            document.documentElement.classList.toggle('dark', mode === 'dark');
+            themeIcon.textContent = mode === 'dark' ? 'ðŸŒž' : 'ðŸŒ™';
+            localStorage.setItem('theme', mode);
+        }
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        setTheme(savedTheme);
+        themeBtn.addEventListener('click', () => setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
+        
+        closePreviewBtn.addEventListener('click', closeImagePreview);
+        closeVideoPreviewBtn.addEventListener('click', closeVideoPreview);
+        videoPreviewModal.addEventListener('click', (e) => {
+            if (e.target === videoPreviewModal) closeVideoPreview();
+        });
+        muteToggleBtn.addEventListener('click', () => {
+            if (previewVideo.muted) {
+                previewVideo.muted = false;
+                muteToggleBtn.textContent = 'ðŸ”Š';
+            } else {
+                previewVideo.muted = true;
+                muteToggleBtn.textContent = 'ðŸ”‡';
+            }
+        });
+
+        renderPlatforms();
+        renderHistory();
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // --- Test Links Section ---
+        function renderTestLinks(){
+          const container = document.getElementById('test-links-section');
+          const testLinks = {
+              youtube: [
+                { label: 'Video', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
+                { label: 'Shorts', url: 'https://www.youtube.com/shorts/5FQveMNFpF0' },
+                { label: 'Music', url: 'https://www.youtube.com/watch?v=kJQP7kiw5Fk' }
+              ],
+              instagram: [
+                { label: 'Reel', url: 'https://www.instagram.com/reel/CxVzF9lL4jJ/' },
+                { label: 'Post', url: 'https://www.instagram.com/p/CxVzF9lL4jJ/' },
+                { label: 'Story', url: 'https://www.instagram.com/stories/example/' }
+              ],
+              tiktok: [
+                { label: 'Video', url: 'https://www.tiktok.com/@zachking/video/7036999339782540591' },
+                { label: 'Music', url: 'https://www.tiktok.com/@tiktok/video/7106594312298890026' }
+              ],
+              facebook: [
+                { label: 'Video', url: 'https://www.facebook.com/watch?v=10158247249321729' }
+              ],
+              twitter: [
+                { label: 'Video', url: 'https://twitter.com/Twitter/status/1445078208190291973' },
+                { label: 'GIF', url: 'https://twitter.com/Twitter/status/1445078208190291973' }
+              ],
+              pinterest: [
+                { label: 'Image', url: 'https://www.pinterest.com/pin/993607355001677049/' },
+                { label: 'Video', url: 'https://www.pinterest.com/pin/993607355001677049/' }
+              ],
+              linkedin: [
+                { label: 'Video', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7012345678901234567/' }
+              ],
+              reddit: [
+                { label: 'Video', url: 'https://www.reddit.com/r/videos/comments/18hbt0s/this_is_how_the_military_tests_their_drones/' },
+                { label: 'Image', url: 'https://www.reddit.com/r/pics/comments/18hbt0s/some_image/' }
+              ],
+              snapchat: [
+                { label: 'Video', url: 'https://www.snapchat.com/add/example' }
+              ]
+          };
+          
+          let html = '<h2 class="text-3xl font-bold text-center mb-8">Quick Test Links</h2><div class="flex flex-wrap justify-center gap-4">';
+          for (const [platform, links] of Object.entries(testLinks)) {
+              links.forEach(link => {
+                  html += `<button class="test-link-btn bg-gray-200 dark:bg-gray-700 py-2 px-4 rounded-lg" data-platform="${platform}" data-url="${link.url}">${platformDetails[platform].name} ${link.label}</button>`;
+              });
+          }
+          html += '</div>';
+          container.innerHTML = html;
+          
+          container.querySelectorAll('.test-link-btn').forEach(btn => {
+              btn.addEventListener('click', () => {
+                  const platform = btn.dataset.platform;
+                  const url = btn.dataset.url;
+                  
+                  // Switch platform UI
+                  document.querySelector(`.platform-button[data-key="${platform}"]`).click();
+                  
+                  urlInput.value = url;
+                  downloadForm.dispatchEvent(new Event('submit'));
+              });
+          });
+        }
+        renderTestLinks();
+
+    });
+  </script>
+
+</body>
+</html>
+
+
+
